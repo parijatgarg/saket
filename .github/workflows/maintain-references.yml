@@ -1,0 +1,142 @@
+name: Project Saket - Maintain Cross-References
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  # Run weekly to catch any inconsistencies
+  schedule:
+    - cron: '0 0 * * 0'  # Every Sunday at midnight
+
+jobs:
+  validate-and-update:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        # Fetch full history for better context
+        fetch-depth: 0
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+    
+    - name: Install dependencies
+      run: |
+        pip install -r tools/requirements.txt
+    
+    - name: Validate links
+      run: |
+        cd tools/scripts
+        python validate-links.py --root ../..
+    
+    - name: Generate backlinks
+      run: |
+        cd tools/scripts
+        python generate-backlinks.py --root ../..
+    
+    - name: Generate concept indices
+      run: |
+        cd tools/scripts
+        python generate-concept-index.py --root ../..
+    
+    - name: Run consistency check
+      run: |
+        cd tools/scripts
+        python consistency-check.py --root ../..
+    
+    - name: Check for changes
+      id: verify-changed-files
+      run: |
+        if [ -n "$(git status --porcelain)" ]; then
+          echo "changed=true" >> $GITHUB_OUTPUT
+        else
+          echo "changed=false" >> $GITHUB_OUTPUT
+        fi
+    
+    - name: Commit auto-generated changes
+      if: steps.verify-changed-files.outputs.changed == 'true'
+      run: |
+        git config --local user.email "action@github.com"
+        git config --local user.name "Saket Maintenance Bot"
+        git add .
+        git commit -m "🤖 Auto-update cross-references and indices
+        
+        - Updated backlinks between stories and characters
+        - Regenerated concept index pages
+        - Maintained consistency across references
+        
+        [skip ci]"
+    
+    - name: Push changes
+      if: steps.verify-changed-files.outputs.changed == 'true'
+      uses: ad-m/github-push-action@master
+      with:
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        branch: ${{ github.ref }}
+    
+    - name: Create summary
+      run: |
+        echo "## 📊 Project Saket Maintenance Summary" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        
+        # Get basic stats
+        stories=$(find stories -name "*.md" | wc -l)
+        characters=$(find characters -name "*.md" | wc -l)
+        places=$(find places -name "*.md" | wc -l)
+        concepts=$(find concepts -name "index.md" | wc -l)
+        
+        echo "### Current Content" >> $GITHUB_STEP_SUMMARY
+        echo "- 📚 Stories: $stories" >> $GITHUB_STEP_SUMMARY
+        echo "- 👥 Characters: $characters" >> $GITHUB_STEP_SUMMARY
+        echo "- 🏛️ Places: $places" >> $GITHUB_STEP_SUMMARY
+        echo "- 🏷️ Concept indices: $concepts" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        
+        if [ "${{ steps.verify-changed-files.outputs.changed }}" == "true" ]; then
+          echo "### ✅ Changes Made" >> $GITHUB_STEP_SUMMARY
+          echo "Auto-generated content has been updated and committed." >> $GITHUB_STEP_SUMMARY
+        else
+          echo "### ✅ No Changes Needed" >> $GITHUB_STEP_SUMMARY
+          echo "All cross-references and indices are up to date." >> $GITHUB_STEP_SUMMARY
+        fi
+
+  # Separate job for link checking on PRs
+  pr-validation:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout PR
+      uses: actions/checkout@v4
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+    
+    - name: Install dependencies
+      run: |
+        pip install -r tools/requirements.txt
+    
+    - name: Validate PR changes
+      run: |
+        cd tools/scripts
+        python validate-links.py --root ../..
+        python consistency-check.py --root ../..
+    
+    - name: Comment on PR
+      if: failure()
+      uses: actions/github-script@v6
+      with:
+        script: |
+          github.rest.issues.createComment({
+            issue_number: context.issue.number,
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            body: '❌ **Link validation failed**\n\nPlease check the validation output in the Actions tab and fix any broken references before merging.'
+          });

@@ -1,0 +1,212 @@
+# Concept definitions for Project Saket
+# This file defines meanings and relationships for concepts used throughout the stories
+
+dharma:
+  definition: "Righteous living, moral law, and the principle of cosmic order that governs individual conduct and social harmony."
+  aliases:
+    - "righteousness"
+    - "duty"
+    - "moral law"
+  related:
+    - "karma"
+    - "moksha"
+    - "duty"
+  sanskrit: "धर्म"
+
+karma:
+  definition: "The law of cause and effect governing actions and their consequences, influencing future circumstances and rebirths."
+  aliases:
+    - "action"
+    - "deed"
+    - "consequence"
+  related:
+    - "dharma"
+    - "moksha"
+    - "rebirth"
+  sanskrit: "कर्म"
+
+moksha:
+  definition: "Liberation from the cycle of birth, death, and rebirth; the ultimate spiritual goal of union with the divine."
+  aliases:
+    - "liberation"
+    - "salvation"
+    - "enlightenment"
+  related:
+    - "dharma"
+    - "karma"
+    - "divine-union"
+  sanskrit: "मोक्ष"
+
+devotion:
+  definition: "Bhakti or loving dedication to a deity, characterized by surrender, worship, and emotional connection to the divine."
+  aliases:
+    - "bhakti"
+    - "worship"
+    - "surrender"
+  related:
+    - "divine-love"
+    - "surrender"
+    - "faith"
+  sanskrit: "भक्ति"
+
+duty:
+  definition: "Specific obligations and responsibilities based on one's role in society, family position, and life stage."
+  aliases:
+    - "obligation"
+    - "responsibility"
+    - "role"
+  related:
+    - "dharma"
+    - "sacrifice"
+    - "honor"
+
+sacrifice:
+  definition: "Yajna or the act of offering something valuable for a higher purpose, often to deities or for the greater good."
+  aliases:
+    - "yajna"
+    - "offering"
+    - "selflessness"
+  related:
+    - "duty"
+    - "devotion"
+    - "divine-favor"
+  sanskrit: "यज्ञ"
+
+divine-test:
+  definition: "Challenges or trials sent by deities to test faith, devotion, character, or worthiness."
+  aliases:
+    - "trial"
+    - "challenge"
+    - "ordeal"
+  related:
+    - "faith"
+    - "devotion"
+    - "divine-will"
+
+destiny:
+  definition: "The predetermined course of events in one's life, often seen as divine will or the result of past karma."
+  aliases:
+    - "fate"
+    - "divine-will"
+    - "predestination"
+  related:
+    - "karma"
+    - "divine-will"
+    - "purpose"
+
+divine-love:
+  definition: "Pure, unconditional love between devotee and deity, or the divine love that pervades creation."
+  aliases:
+    - "prema"
+    - "divine-grace"
+    - "spiritual-love"
+  related:
+    - "devotion"
+    - "divine-grace"
+    - "surrender"
+  sanskrit: "प्रेम"
+
+divine-grace:
+  definition: "Unmerited favor and blessings bestowed by deities upon devotees, often transforming their lives."
+  aliases:
+    - "blessing"
+    - "favor"
+    - "divine-mercy"
+  related:
+    - "divine-love"
+    - "devotion"
+    - "surrender"
+
+wisdom:
+  definition: "Jnana or spiritual knowledge that leads to understanding of ultimate truth and reality."
+  aliases:
+    - "jnana"
+    - "knowledge"
+    - "enlightenment"
+  related:
+    - "moksha"
+    - "truth"
+    - "spiritual-knowledge"
+  sanskrit: "ज्ञान"
+
+courage:
+  definition: "Valor and bravery in the face of danger, often demonstrated by heroes and warriors in mythological tales."
+  aliases:
+    - "valor"
+    - "bravery"
+    - "heroism"
+  related:
+    - "duty"
+    - "honor"
+    - "righteousness"
+
+honor:
+  definition: "Maintaining dignity, respect, and integrity through adherence to moral principles and social expectations."
+  aliases:
+    - "dignity"
+    - "respect"
+    - "integrity"
+  related:
+    - "duty"
+    - "courage"
+    - "dharma"
+
+compassion:
+  definition: "Karuna or empathetic concern for the suffering of others, leading to action to alleviate that suffering."
+  aliases:
+    - "karuna"
+    - "mercy"
+    - "empathy"
+  related:
+    - "divine-love"
+    - "kindness"
+    - "service"
+  sanskrit: "करुणा"
+
+truth:
+  definition: "Satya or adherence to facts and reality, both in speech and in understanding the nature of existence."
+  aliases:
+    - "satya"
+    - "honesty"
+    - "reality"
+  related:
+    - "wisdom"
+    - "dharma"
+    - "integrity"
+  sanskrit: "सत्य"
+
+penance:
+  definition: "Tapasya or austere spiritual practices undertaken to purify oneself or achieve spiritual goals."
+  aliases:
+    - "tapasya"
+    - "austerity"
+    - "spiritual-practice"
+  related:
+    - "devotion"
+    - "purification"
+    - "spiritual-power"
+  sanskrit: "तपस्या"
+
+maya:
+  definition: "The illusory nature of the phenomenal world that veils the ultimate reality; divine creative power."
+  aliases:
+    - "illusion"
+    - "cosmic-illusion"
+    - "divine-power"
+  related:
+    - "wisdom"
+    - "truth"
+    - "spiritual-knowledge"
+  sanskrit: "माया"
+
+leela:
+  definition: "Divine play or the spontaneous, joyful activities of deities, often incomprehensible to human understanding."
+  aliases:
+    - "divine-play"
+    - "cosmic-dance"
+    - "divine-sport"
+  related:
+    - "divine-love"
+    - "mystery"
+    - "joy"
+  sanskrit: "लीला"

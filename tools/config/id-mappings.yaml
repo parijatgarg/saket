@@ -1,0 +1,29 @@
+# ID mapping file template for bulk updates
+# Use this format for bulk ID updates with the update-after-rename.py script
+
+mappings:
+  - old_id: "old-character-id"
+    new_id: "new-character-id"
+    type: "character"
+    reason: "Standardizing transliteration"
+    
+  - old_id: "old-story-id"
+    new_id: "new-story-id"
+    type: "story"
+    reason: "Better descriptive name"
+    
+  - old_id: "old-place-id"
+    new_id: "new-place-id"
+    type: "place"
+    reason: "Correcting spelling"
+
+# Example mappings:
+# - old_id: "krishna-leela-1"
+#   new_id: "krishna-butter-theft"
+#   type: "story"
+#   reason: "More descriptive title"
+#
+# - old_id: "arjun"
+#   new_id: "arjuna"
+#   type: "character"
+#   reason: "Standard transliteration"
